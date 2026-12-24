@@ -10,6 +10,7 @@ import {
   Settings,
   ChefHat,
   X,
+  ShoppingCart,
 } from 'lucide-react'
 import type { NavigationItem } from '../../types'
 
@@ -49,10 +50,22 @@ interface SidebarProps {
   isOpen: boolean
   /** Close the mobile drawer */
   onClose: () => void
+  /** Toggle the active order drawer */
+  onOrderClick: () => void
+  /** Number of distinct menu items in the active order */
+  orderItemCount: number
+  /** Whether the order drawer is currently open */
+  isOrderDrawerOpen: boolean
 }
 
 // ─── Component ───────────────────────────────────────────────────────────────
-export const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
+export const Sidebar = ({
+  isOpen,
+  onClose,
+  onOrderClick,
+  orderItemCount,
+  isOrderDrawerOpen,
+}: SidebarProps) => {
   // Collapsed state lives here — persisted to localStorage
   const [isCollapsed, setIsCollapsed] = useState<boolean>(readCollapsed)
   const [hoveredTooltip, setHoveredTooltip] = useState<{
@@ -205,6 +218,45 @@ export const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             aria-label="Close sidebar"
           >
             <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="px-2 pt-3">
+          <button
+            type="button"
+            onClick={onOrderClick}
+            aria-label={`Active Order, ${orderItemCount} menu items`}
+            aria-expanded={isOrderDrawerOpen}
+            aria-controls="active-order-drawer"
+            title={isCollapsed ? 'Active Order' : undefined}
+            className={[
+              'flex w-full items-center rounded-lg text-sm font-medium transition-colors duration-150',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500',
+              isCollapsed ? 'justify-center px-0 py-3' : 'gap-3 px-3 py-2.5',
+              isOrderDrawerOpen
+                ? 'bg-slate-800 text-white'
+                : 'text-slate-300 hover:bg-slate-800/60 hover:text-white',
+            ].join(' ')}
+          >
+            <span className="relative shrink-0">
+              <ShoppingCart className="h-[18px] w-[18px]" aria-hidden="true" />
+              {isCollapsed && orderItemCount > 0 && (
+                <span className="absolute -right-2 -top-2 min-w-4 rounded-full bg-emerald-500 px-1 text-center text-[10px] leading-4 text-white">
+                  {orderItemCount}
+                </span>
+              )}
+            </span>
+            <span
+              className={[
+                'flex min-w-0 flex-1 items-center justify-between overflow-hidden whitespace-nowrap transition-all duration-300',
+                isCollapsed ? 'lg:w-0 lg:opacity-0' : 'opacity-100',
+              ].join(' ')}
+            >
+              <span>Active Order</span>
+              <span className="ml-2 min-w-5 rounded-full bg-slate-700 px-1.5 py-0.5 text-center text-xs text-slate-200">
+                {orderItemCount}
+              </span>
+            </span>
           </button>
         </div>
 
