@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session, joinedload
 try:
     from app.models.ingredient import Ingredient
     from app.models.inventory_batch import InventoryBatch
+    from app.models.inventory_transaction import InventoryTransaction
     from app.schemas.inventory_batch import (
         InventoryBatchCreate,
         InventoryBatchUpdate,
@@ -18,6 +19,7 @@ try:
 except ModuleNotFoundError:
     from backend.app.models.ingredient import Ingredient
     from backend.app.models.inventory_batch import InventoryBatch
+    from backend.app.models.inventory_transaction import InventoryTransaction
     from backend.app.schemas.inventory_batch import (
         InventoryBatchCreate,
         InventoryBatchUpdate,
@@ -269,8 +271,9 @@ class InventoryBatchService:
     def delete_inventory_batch(self, batch_id: int) -> dict[str, str]:
         """Delete an inventory batch by its ID and synchronize ingredient stock.
 
-        Deleting a batch does not affect the associated Ingredient or other batches,
-        but automatically updates the ingredient's total available stock quantity.
+        Batches with transaction history cannot be deleted. Deleting a batch
+        without transaction history updates the ingredient's total available
+        stock quantity.
 
         Args:
             batch_id: The unique primary key ID of the inventory batch.
@@ -280,9 +283,24 @@ class InventoryBatchService:
 
         Raises:
             HTTPException: 404 Not Found if the inventory batch does not exist.
+            HTTPException: 409 Conflict if the batch has transaction history.
         """
         batch = self.get_inventory_batch(batch_id)
         ingredient_id = batch.ingredient_id
+
+        transaction_query = select(InventoryTransaction.id).where(
+            InventoryTransaction.inventory_batch_id == batch_id
+        )
+        has_transactions = self.db.execute(transaction_query).first() is not None
+
+        if has_transactions:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=(
+                    f"Inventory batch with ID {batch_id} cannot be deleted "
+                    "because it has transaction history."
+                ),
+            )
 
         try:
             self.db.delete(batch)

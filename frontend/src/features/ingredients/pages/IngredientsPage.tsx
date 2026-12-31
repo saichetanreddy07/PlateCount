@@ -31,8 +31,6 @@ const IngredientsPage = () => {
       try {
         const data = await getIngredients();
 
-        console.log("Ingredients:", data);
-
         setIngredients(data);
       } catch {
         setHasError(true);

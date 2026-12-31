@@ -62,7 +62,8 @@ erDiagram
 - A recipe has many ingredient requirements. `recipe_ingredients` is an explicit association entity because the relationship carries per-serving quantity. A unique `(recipe_id, ingredient_id)` constraint prevents duplicate lines.
 - An ingredient can appear in many recipe requirements and inventory batches.
 - A batch belongs to one ingredient and has a unique batch number. It stores supplier, receipt and expiry dates, remaining quantity, and unit cost.
-- A transaction belongs to one batch. Its positive quantity and type describe a movement (consumption, waste, adjustment, or expiry).
+- A transaction belongs to one batch. Its positive quantity and type describe a supported deduction (consumption, waste, or expiry). `ADJUSTMENT` remains a schema enum value but is intentionally unsupported: the API returns `501 Not Implemented` and does not change stock. Manual adjustments are future work.
+- Batches with transaction history cannot be deleted through the batch API, preserving those movement records. Batches with no transaction rows can be deleted. No archival or soft-delete state is modeled.
 - Foreign keys and uniqueness are enforced in the relational schema; services also check references and business conditions such as sufficient stock.
 
 ## Modeling choices
@@ -83,7 +84,7 @@ Unique indexed names support catalog lookups and duplicate prevention. Batch num
 
 1. Receiving creates a batch with quantity and metadata, then synchronizes the ingredient aggregate.
 2. Recipe requirements express amounts needed for one serving in the associated ingredient’s unit.
-3. Consumption checks all requirements against eligible lots, selects batches FEFO (expiry date, then receipt date), deducts quantities, writes audit rows, and synchronizes stock in a database transaction.
+3. Consumption checks all requirements against eligible lots, selects batches FEFO (expiry date, then receipt date), deducts quantities, writes audit rows, and synchronizes stock in a database transaction. Batches that have transaction rows are protected from deletion by the service.
 4. Availability divides each ingredient stock by its per-serving requirement, rounds down to whole servings, and uses the smallest capacity as the recipe/menu item capacity. It performs no writes.
 
 ## Interview questions

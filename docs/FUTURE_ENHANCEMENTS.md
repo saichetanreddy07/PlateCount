@@ -4,7 +4,7 @@ These are proposals, not implemented features or commitments.
 
 ## Short term — finish the current frontend
 
-- Complete frontend polish, including adopting React Hook Form for shared forms where it simplifies validation and submission.
+- Complete frontend polish, including evaluating and adopting React Hook Form for shared forms where it simplifies validation and submission. It has not yet been adopted.
 - Add focused frontend workflow tests and broaden backend regression coverage around inventory operations.
 - Review keyboard navigation, form feedback, responsive layouts, and accessibility across operational modules.
 - Add product screenshots and a short demo when a stable environment is available.
@@ -12,6 +12,7 @@ These are proposals, not implemented features or commitments.
 ## Medium term — round out operations and delivery
 
 - Build a guided production simulator that submits recipe consumption and presents batch deductions and results.
+- Implement a deliberate manual inventory adjustment workflow. The current API rejects `ADJUSTMENT` transaction requests with `501 Not Implemented` and leaves stock unchanged.
 - Add a real Settings workflow once operational requirements are defined.
 - Add inventory analytics such as waste trends, stock valuation, supplier spend, and cost of goods sold, supported by explicit API contracts.
 - Prepare repeatable deployment and migration workflows, then host a demo.

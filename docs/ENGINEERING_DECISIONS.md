@@ -98,6 +98,8 @@ This guide records the reasoning behind the project’s main technology and desi
 
 **Interview Q&A.** *Is TanStack Query used by all features?* No. The provider is set up, but feature pages currently load data with local React state and effects.
 
+React Hook Form has not been adopted. Shared form workflows currently use local component state and validation; evaluating React Hook Form remains future work.
+
 ## Tailwind CSS
 
 **Choice.** Tailwind CSS v4 utility classes style the responsive application shell and feature pages.
@@ -123,6 +125,8 @@ This guide records the reasoning behind the project’s main technology and desi
 ### Batch stock and movement history
 
 **Choice.** Inventory batches hold remaining quantities; subsequent movements are recorded in positive-quantity transaction rows, while ingredient `current_stock` is synchronized to active batch totals. **Why.** The system needs lot traceability and an explainable stock history, while the aggregate supports simpler availability reads. **Alternative.** A single ingredient quantity is simpler but loses lot-level expiry and supplier detail. **Advantages.** Expiry-aware selection and audit records. **Limitations.** The aggregate must remain synchronized with batches during every relevant write. **Choose otherwise when.** Lot traceability and expiry do not matter. **Interview Q&A.** *Why keep both batch quantities and an ingredient total?* Batches preserve detail; the synchronized total is a convenient aggregate used by catalog and capacity views.
+
+Manual stock adjustments are not implemented. The `ADJUSTMENT` enum value is retained for the API contract, but requests using it return `501 Not Implemented` before stock changes. Manual adjustments remain a future enhancement. A batch with transaction history cannot be deleted; deletion returns `409 Conflict` so its audit rows are preserved. A batch without transaction history can still be deleted.
 
 ### FEFO consumption and read-only availability
 

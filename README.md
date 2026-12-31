@@ -27,6 +27,8 @@ A stock total alone cannot tell a kitchen which batch expires first, whether a r
 
 The backend can also deduct recipe stock using FEFO (First-Expiring, First-Out), with an audit transaction for each batch movement.
 
+The **Active Order** drawer is a UI-only demonstration. It keeps temporary order data in frontend state and is not connected to menu data, backend orders, or inventory consumption. Manual inventory adjustments are also unavailable: requests using the `ADJUSTMENT` transaction type return HTTP 501 without changing stock.
+
 ## Built for restaurant operations
 
 The current app includes ingredient, menu, recipe, inventory, availability, and live dashboard workflows. It is designed for the same day-to-day questions found in restaurants, cafes, bakeries, hotels, cloud kitchens, and catering businesses.
@@ -98,12 +100,13 @@ Relational modeling, API contracts, service boundaries, migration practices, typ
 
 ## Next steps
 
-The current milestone is 3.11.1: React Hook Form for shared forms. A guided production simulator, settings workflows, broader automated testing, and deployment preparation are future work. See [Future Enhancements](docs/FUTURE_ENHANCEMENTS.md).
+React Hook Form has not yet been adopted; evaluating it for shared forms is future work. A guided production simulator, manual inventory adjustments, settings workflows, broader automated testing, and deployment preparation are also future work. See [Future Enhancements](docs/FUTURE_ENHANCEMENTS.md).
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md) · [Database design](docs/DATABASE_DESIGN.md) · [API design](docs/API_DESIGN.md)
 - [Engineering decisions](docs/ENGINEERING_DECISIONS.md) · [Development history](docs/DEVELOPMENT_HISTORY.md) · [Future enhancements](docs/FUTURE_ENHANCEMENTS.md)
+- [Testing workflow plan](TESTING_WORKFLOW.md)
 
 ## License
 

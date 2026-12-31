@@ -5,11 +5,13 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 try:
+    from app.core.enums import TransactionType
     from app.models.inventory_batch import InventoryBatch
     from app.models.inventory_transaction import InventoryTransaction
     from app.schemas.inventory_transaction import InventoryTransactionCreate
     from app.services.inventory_batch_service import InventoryBatchService
 except ModuleNotFoundError:
+    from backend.app.core.enums import TransactionType
     from backend.app.models.inventory_batch import InventoryBatch
     from backend.app.models.inventory_transaction import InventoryTransaction
     from backend.app.schemas.inventory_transaction import (
@@ -53,10 +55,20 @@ class InventoryTransactionService:
             InventoryTransaction: The created SQLAlchemy model instance.
 
         Raises:
+            HTTPException: 501 Not Implemented if the transaction type is ADJUSTMENT.
             HTTPException: 404 Not Found if the referenced inventory batch does
                 not exist.
             HTTPException: 400 Bad Request if insufficient stock is available.
         """
+        if transaction_in.transaction_type == TransactionType.ADJUSTMENT:
+            raise HTTPException(
+                status_code=status.HTTP_501_NOT_IMPLEMENTED,
+                detail=(
+                    "Manual inventory adjustments are not supported yet. "
+                    "Use a supported consumption, waste, or expired transaction."
+                ),
+            )
+
         batch_query = select(InventoryBatch).where(
             InventoryBatch.id == transaction_in.inventory_batch_id,
         )
@@ -81,9 +93,8 @@ class InventoryTransactionService:
                 ),
             )
 
-        # Current implementation deducts stock for all supported transaction
-        # types. Positive stock adjustments will be implemented in a future
-        # inventory replenishment phase.
+        # Only supported deduction types reach stock movement. ADJUSTMENT is
+        # rejected above until manual stock adjustments are implemented.
         ingredient_id = batch.ingredient_id
 
         try:

@@ -24,12 +24,14 @@ Pydantic validates payload types, required fields, enums, and declared field bou
 
 ## Status and errors
 
-The API uses standard HTTP status codes: `200` for successful reads/updates/deletes and operations, `201` for resource creation, `400` for invalid domain operations (including insufficient stock), `404` for missing resources, `422` for request validation failures, and `503` when the health check cannot reach the database. FastAPI validation errors include a `detail` array of issues; HTTP errors generally include a `detail` message. Clients should present validation issues as readable field messages rather than stringify the raw response object.
+The API uses standard HTTP status codes: `200` for successful reads/updates/deletes and operations, `201` for resource creation, `400` for invalid domain operations (including insufficient stock), `404` for missing resources, `409` for conflicts (including attempts to delete a batch with transaction history), `422` for request validation failures, `501` for the unsupported manual inventory adjustment operation, and `503` when the health check cannot reach the database. FastAPI validation errors include a `detail` array of issues; HTTP errors generally include a `detail` message. Clients should present validation issues as readable field messages rather than stringify the raw response object.
 
 ## Operational endpoints
 
 - `GET /availability/recipes` and `GET /availability/menu-items` calculate paginated availability summaries in bulk. Detail routes include ingredient-level stock breakdowns.
 - `POST /inventory/consume` accepts a recipe and serving count, returns deductions and remaining batch stock, and uses FEFO with FIFO receipt-date tie-breaking. Deductions and audit writes are atomic.
+- `POST /inventory-transactions` records supported stock deductions (`CONSUMPTION`, `WASTE`, and `EXPIRED`). `ADJUSTMENT` remains in the transaction enum but is intentionally unsupported: it returns `501 Not Implemented` and does not move stock. Manual stock adjustments are future work.
+- `DELETE /inventory-batches/{batch_id}` returns `409 Conflict` if the batch has transaction history. A batch with no transactions can be deleted.
 - `/inventory-batches/low-stock`, `/expiring`, and `/expired` provide inventory health views.
 - `GET /health` checks database connectivity and returns `503` if it fails.
 
@@ -51,3 +53,4 @@ flowchart LR
 - Routers own HTTP concerns while service logic remains reusable and focused on domain behavior.
 - Bulk availability endpoints fetch related records in sets and eager-load ingredient details to avoid one-query-per-row patterns.
 - Availability reads are separate from inventory-consuming writes.
+- The frontend Active Order drawer is UI-only. It stores temporary order data in client state and does not call menu, order, or inventory APIs.

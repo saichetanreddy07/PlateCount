@@ -36,6 +36,7 @@ router = APIRouter(
         201: {"description": "Inventory transaction created successfully"},
         400: {"description": "Invalid quantity or insufficient stock in batch"},
         404: {"description": "Inventory batch not found"},
+        501: {"description": "Manual inventory adjustments are not implemented"},
     },
 )
 @router.post(

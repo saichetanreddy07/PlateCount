@@ -281,6 +281,7 @@ def update_inventory_batch(
     responses={
         200: {"description": "Inventory batch deleted successfully"},
         404: {"description": "Inventory batch not found"},
+        409: {"description": "Batch has transaction history and cannot be deleted"},
     },
 )
 def delete_inventory_batch(
