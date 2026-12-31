@@ -15,7 +15,7 @@ const comingSoonFeatures = [
   },
   {
     title: 'User Preferences',
-    description: 'Personalize your RestaurantAI experience.',
+    description: 'Personalize your PlateCount experience.',
     icon: SlidersHorizontal,
   },
   {
@@ -74,10 +74,10 @@ export const SettingsPage = () => (
         </span>
         <div className="min-w-0 flex-1">
           <h2 id="about-heading" className="text-base font-semibold text-slate-900">
-            About RestaurantAI
+            About PlateCount
           </h2>
           <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-600">
-            RestaurantAI helps restaurant teams manage ingredients, inventory,
+            PlateCount helps restaurant teams manage ingredients, inventory,
             recipes, and menu availability from one workspace.
           </p>
           <p className="mt-3 text-sm text-slate-500">

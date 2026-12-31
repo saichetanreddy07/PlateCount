@@ -1,2 +1,2 @@
-"""RestaurantAI backend application package."""
+"""PlateCount backend application package."""
 

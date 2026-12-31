@@ -1,6 +1,6 @@
 # System Architecture
 
-RestaurantAI is a single-deployable full-stack application: a React single-page app calls a FastAPI REST API, which coordinates domain services and persists relational data through SQLAlchemy to MySQL. Alembic versions database changes.
+PlateCount is a single-deployable full-stack application: a React single-page app calls a FastAPI REST API, which coordinates domain services and persists relational data through SQLAlchemy to MySQL. Alembic versions database changes.
 
 ```mermaid
 flowchart LR

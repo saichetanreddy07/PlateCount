@@ -1,10 +1,10 @@
 <div align="center">
 
-# RestaurantAI
+# PlateCount
 
 ### From ingredient deliveries to dishes the kitchen can actually make.
 
-RestaurantAI connects ingredient catalogs, dated inventory batches, recipes, and live menu availability in one restaurant operations app.
+PlateCount connects ingredient catalogs, dated inventory batches, recipes, and live menu availability in one restaurant operations app.
 
 **React + TypeScript · FastAPI · MySQL**
 
@@ -16,7 +16,7 @@ RestaurantAI connects ingredient catalogs, dated inventory batches, recipes, and
 
 ## The problem
 
-A stock total alone cannot tell a kitchen which batch expires first, whether a recipe is short on an ingredient, or how many servings are possible. RestaurantAI links those records so staff can follow inventory from intake through preparation.
+A stock total alone cannot tell a kitchen which batch expires first, whether a recipe is short on an ingredient, or how many servings are possible. PlateCount links those records so staff can follow inventory from intake through preparation.
 
 ## The workflow
 
@@ -33,7 +33,7 @@ The **Active Order** drawer is a UI-only demonstration. It keeps temporary order
 
 The current app includes ingredient, menu, recipe, inventory, availability, and live dashboard workflows. It is designed for the same day-to-day questions found in restaurants, cafes, bakeries, hotels, cloud kitchens, and catering businesses.
 
-The underlying inventory and operations architecture is reusable: with domain-specific records and rules, it could also support retail inventory, warehouses, manufacturing, pharmacies, grocery stores, or other inventory systems. RestaurantAI is one practical implementation of that broader pattern.
+The underlying inventory and operations architecture is reusable: with domain-specific records and rules, it could also support retail inventory, warehouses, manufacturing, pharmacies, grocery stores, or other inventory systems. PlateCount is one practical implementation of that broader pattern.
 
 ## What’s inside
 

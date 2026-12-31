@@ -24,7 +24,7 @@ except ModuleNotFoundError:
     from backend.app.api.availability import router as availability_router
 
 app = FastAPI(
-    title="RestaurantAI API",
+    title="PlateCount API",
     description="Backend API for Restaurant Operations Management System",
     version="0.1.0",
 )

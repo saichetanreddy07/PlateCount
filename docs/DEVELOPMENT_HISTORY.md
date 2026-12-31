@@ -1,6 +1,6 @@
 # Development History
 
-RestaurantAI was built in stages, stabilizing backend contracts before connecting the operational interface. This summarizes major engineering progression rather than every task-level milestone.
+PlateCount was built in stages, stabilizing backend contracts before connecting the operational interface. This summarizes major engineering progression rather than every task-level milestone.
 
 | Stage | Work completed | What it established |
 | --- | --- | --- |

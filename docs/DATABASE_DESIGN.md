@@ -1,6 +1,6 @@
 # Database Design
 
-RestaurantAI uses MySQL and SQLAlchemy models to represent the restaurant catalog, preparation requirements, stock lots, and stock movements. Alembic migrations keep schema changes versioned. Availability is calculated from these records and is not stored separately.
+PlateCount uses MySQL and SQLAlchemy models to represent the restaurant catalog, preparation requirements, stock lots, and stock movements. Alembic migrations keep schema changes versioned. Availability is calculated from these records and is not stored separately.
 
 ## Entity relationship diagram
 

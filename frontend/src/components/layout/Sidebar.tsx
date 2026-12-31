@@ -186,7 +186,7 @@ export const Sidebar = ({
               ].join(' ')}
             >
               <span className="block whitespace-nowrap text-base font-semibold text-white tracking-tight">
-                RestaurantAI
+                PlateCount
               </span>
               <span className="block whitespace-nowrap text-[11px] font-medium uppercase tracking-wider text-slate-400">
                 Operations
@@ -201,7 +201,7 @@ export const Sidebar = ({
             </span>
             <span>
               <span className="block whitespace-nowrap text-base font-semibold text-white tracking-tight">
-                RestaurantAI
+                PlateCount
               </span>
               <span className="block whitespace-nowrap text-[11px] font-medium uppercase tracking-wider text-slate-400">
                 Operations
